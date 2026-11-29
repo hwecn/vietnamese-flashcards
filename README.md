@@ -51,20 +51,18 @@ The app includes 56 common words and phrases in 5 categories: Family & People, F
 
 ### The Leitner System
 ![Diagram of the Leitner system](leitner-diagram.png)
-Correct responses shift the card up a box and increase the dispersion of the card's review intervals. Incorrect responses shift the card down to Box 1.
+A correct answer moves the card up a box and spreads out the intervals at which the card will be shown again. An incorrect answer moves the card down to Box 1.
 
-Cards are stored in one of five boxes. All new cards begin in **Box 1** and are presented in every session. Correct responses cause the card to shift up one box. Cards in higher boxes are presented less frequently, once every 1 day, then every 3 days, then every 1 week, then every 2 weeks. Incorrect responses cause the card to be shifted **all the way down to Box 1** and the card will be returned prior to the end of the session.
+Cards are held in one of five boxes. All new cards are placed in **Box 1** and are shown in every review. Every time a card is answered correctly, it is moved up one box. The more boxes a card is in the less often it is shown. Cards in Box 4 are shown every 1 week, in Box 3 every 2 weeks, in Box 2 every 1 week, in Box 2 every 3 days, and in Box 1 every 1 day. An incorrect answer will move the card down to **Box 1** and the card will be shown before the end of the review.
 
-Cards are presented in order of difficulty (lowest box first) during a session. Cards within each box are presented in a random order to prevent rote learning of the presentation order.
+During a review, cards are shown in order from the lowest box to highest box. Within each box cards are shown in a random order to avoid memorising the order in which they are shown.
 
-Code Structure
+Some design choices made
 
-FileJob`data.js`Initial 56 card deck`leitner.js`Logic for shuffling cards between boxes, determining what cards should be reviewed, and constructing the review array`app.js`Everything visible in the app - flipping of the card, buttons, progress graph, and saving`tests.js`Unit tests for the deck and leitner.js
-**Design choices**
-- Scheduling logic is page agnostic. The `review()` function receives a card state and returns a new card state without mutating the original. This enables testing as the tests run using a specific point in time ("now") rather than waiting a number of actual days.
-- Progress is stored in the user's `localStorage` (browser provided storage). Error handling is used around this. The app will continue for that session if storage is denied (some private browsing situations) rather than failing entirely.
-- User input is escaped before being rendered on the page. For example, if a user inputs `<script>` in a user created card, it will be displayed as text and not as a script.
-- Audio implementation uses the Web Speech API available in browsers. There are no audio files to download. Devices without a Vietnamese voice will have the 🔊 button disabled with an explanation.
+- Scheduling is separated from the page. The review() function receives a card and returns a card. It does not alter the card that is passed to it. This means tests can be run with "now" rather than some number of days in the future.
+- User progress is stored in the user's localStorage (browser provided storage). Access to localStorage is caught and handled. If the user refuses access to localStorage then the app will continue for that session (for example in private view). If the user refuses access then the app will not crash.
+- User data is escaped before being used within the app. For example if a user enters &lt;script&gt; into a user made card it will be displayed as text rather than script.
+- Audio uses the Web Speech API supported by modern browsers. There are no audio files to be downloaded. If the user does not have a Vietnamese voice then they will be provided with an explanation and the 🔊 button will be disabled.
 
 ![All caught up screen](all-caught-up.png)
 *When nothing in a category is due, the app says when the next review is and offers a practice round.*

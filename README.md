@@ -27,30 +27,30 @@
 
 ## Overview
 
-I'm bilingual in English and Vietnamese, and I wanted to build a tool for people learning the language. <!-- ✏️ Add one sentence about why YOU made this, e.g. a friend or family member learning Vietnamese. --> Ordinary flashcards show every word equally often, which wastes time on words you already know. This app fixes that with **spaced repetition**: a word you get right comes back less and less often, while a word you miss comes back right away.
+I am bilingual in English and Vietnamese. I created an app for people interested in learning Vietnamese. Traditional flashcards tend to display all words with equal frequency, which is inefficient since it causes words that are already known to be drilled repeatedly. Instead, this app uses spaced repetition. If a user answers a word correctly it will appear less and less frequently. If a user answers a word incorrectly it will appear immediately again.
 
-How it works for the learner:
-- **See a word** in Vietnamese (or English, if you flip the direction).
-- **Flip the card** to check yourself, and hear the pronunciation.
-- **Answer honestly**: *Again* if you missed it, *Got it* if you knew it.
-- **The app schedules the next review** based on how well you know each word.
+Flashcards from the user's perspective:
+- **Display** - a Vietnamese word (or English word if user switches between languages)
+- **- Flip to view** the answer and audio pronunciation
+- **- Answer correctly**: (Got it) or incorrectly (Again)
+- **App determines when to show** the next card depending on user's knowledge of each word
 
-It comes with **56 everyday words and phrases** in five categories (Greetings, Food & Drink, Family & People, Numbers, Everyday), and you can add your own.
+The app includes 56 common words and phrases in 5 categories: Family & People, Food & Drink, Numbers, Everyday, and Greetings. The user is also able to add their own words.
 
 ---
 
 ## Features
-- **Spaced repetition** with the 5-box Leitner system
-- **Audio pronunciation** using the browser's built-in Vietnamese voice
-- **Two directions:** Vietnamese → English or English → Vietnamese
-- **Category filter** to focus on one topic
-- **Add your own cards**, which are saved with your progress
-- **Progress chart** showing how many words are in each box
-- **Keyboard shortcuts:** <kbd>Space</kbd> to flip, <kbd>1</kbd> for Again, <kbd>2</kbd> for Got it
-- **Saves automatically** in your browser; no account needed
-- **Mobile-friendly** layout
-- **17 automated tests** for the scheduling logic
-- **No frameworks or libraries:** plain HTML, CSS and JavaScript
+- Spaced repetition using the 5-box Leitner system
+- Audio pronunciation using the built-in Vietnamese pronouncing support in the browser
+- Two modes: English → Vietnamese or Vietnamese → English
+- Filter to view cards in one of the 5 categories
+- Ability to add custom cards which are persisted with user progress
+- Visualization of user's progress through cards in each box
+- Keyboard shortcuts: Space to flip card, 1 for Again, 2 for Got it
+- Auto-save to the user's browser with no external account required
+- Responsive design for use on mobile devices
+- 17 automated tests for the scheduling algorithm
+- No external libraries or frameworks used. Pure JavaScript, HTML and CSS
 
 ---
 

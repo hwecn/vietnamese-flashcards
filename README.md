@@ -57,7 +57,7 @@ Cards are held in one of five boxes. All new cards are placed in **Box 1** and a
 
 During a review, cards are shown in order from the lowest box to highest box. Within each box cards are shown in a random order to avoid memorising the order in which they are shown.
 
-Some design choices made
+design
 
 - Scheduling is separated from the page. The review() function receives a card and returns a card. It does not alter the card that is passed to it. This means tests can be run with "now" rather than some number of days in the future.
 - User progress is stored in the user's localStorage (browser provided storage). Access to localStorage is caught and handled. If the user refuses access to localStorage then the app will continue for that session (for example in private view). If the user refuses access then the app will not crash.

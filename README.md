@@ -119,32 +119,29 @@ node tests.js
 
 | Stage | Work |
 |---|---|
-| **1. Word list** | Chose 56 high-frequency words and phrases a beginner needs first, with correct tone marks |
-| **2. Scheduling logic** | Wrote and tested the Leitner functions before building any interface |
-| **3. Interface** | Built the 3D card flip, answer buttons, keyboard shortcuts and progress chart |
-| **4. Extras** | Audio pronunciation, custom cards, two study directions, and the mobile layout |
+| **1. Word list** | Chose 56 phrases and high frequency words that a novice should learn first with correct tone marks |
+| **2. Scheduling logic** | Implemented all Leitner functions before designing any UI |
+| **3. Interface** | Implemented card flip (3D), answer buttons, keyboard support and progress tracking |
+| **4. Extras** | Pronunciation support, user created cards, two modes of studying and mobile UI |
 
 **Challenges and decisions:**
-- **The answer flashed before the card flipped.** When moving to the next card, the new answer appeared on the back of the card while it was still flipping back, giving it away. **Fix:** update the front right away (it's hidden during the flip) and wait 250 ms to update the back.
-- **Vietnamese audio isn't available everywhere.** Desktop Chrome has no Vietnamese voice, so a plain speaker button would just do nothing. **Fix:** the app searches for a Vietnamese voice when it loads and disables the button with an explanation if none exists, instead of failing silently.
-- **Missed cards need to come back soon.** In a strict Leitner system, a missed card waits until the next session. I made missed cards return to the end of the *current* session's queue, so you practice them again while they're fresh.
-- **"Ba" means two things.** In Vietnamese, *ba* is the number three *and* the Southern word for father, an example of why tone marks and context matter. The deck notes regional differences like Bố (North) vs. Ba (South).
-
-<!-- ✏️ Add one challenge in your own words. -->
+- The answer was displayed prior to the card flip. When a card is advanced the answer would be displayed on the back of the card during the flip back, which would allow the user to see the answer. **Solution:** Update the front card immediately and after a 250ms delay, update the back.
+- There is not Vietnamese support on all desktop platforms. Chrome on desktop does not support Vietnamese audio. A speaker icon would not function as intended. **Solution:** At app load a search for Vietnamese audio support is made and if no support is found the speaker icon is disabled with a helpful explanation.
+- Missed cards should return relatively quickly. Within a pure Leitner system a missed card waits for the next session to return. In my implementation, missed cards are returned to the end of the current session queue allowing for more immediate practice of the missed cards.
+- The word "ba" has two meanings. In Vietnamese "ba" is used as the number three and also as a southern term for father. This highlights the need for context and tone marks. This is also reflected in the notes of the deck as there are differences between the North and the South (Bố in the North and Ba in the South).
 
 ---
 
 ## Reflections
 
-Building this made me think about learning as a **scheduling problem**. Spaced repetition is essentially a priority system: the words you're weakest on should come first, just like the cheapest cell comes first in Dijkstra's algorithm. The Leitner system trades precision for simplicity. Apps like Anki use more complex formulas that adjust to each card, but five boxes are easy to understand, explain and test.
+I began to think of language learning as a scheduling problem while creating this app. Spaced repetition is a form of priorities. Just as the least expensive cell is explored first in Dijkstra’s algorithm the words that are weakest are scheduled first in spaced repetition. The Leitner system simplifies the system at the cost of some accuracy. Other spaced repetition tools such as Anki use more complex algorithms that personalize each card. Five boxes provide ease of understanding, explanation and testing.
 
-It was also a reminder that small details matter for real users: an answer flashing for a quarter of a second or a silent speaker button would make the app feel broken even though the logic was correct.
-
+I also began to realize that small aspects can be important to end users. A quarter second display of the answer prior to the card flip, or a non functional speaker icon can cause issues with a real end user despite the algorithm working correctly.
 ---
 
 ## Next Steps
-- More decks (travel, restaurant ordering, family titles), loaded from a shared word list
-- Typing mode that checks spelling, including tone marks
-- Daily streak tracker and reminders
+- Additional decks (family titles, restaurant ordering, and travel) that will use a shared list of words
+- Spelling support (including tone marks) for typing
+- Daily streak and reminder system
 
-Thanks for reading! I'd love feedback, especially from other Vietnamese learners and speakers. Reach me at **YOUR-EMAIL@example.com** or on [LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN).
+Thanks for reading! I'd love feedback, especially from other Vietnamese learners and speakers. Reach me at **huynguyen1738@gmail.com** or on [LinkedIn](https://www.linkedin.com/in/huy-nguyen-bb9632255).

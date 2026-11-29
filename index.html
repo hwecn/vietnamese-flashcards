@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vietnamese Flashcards | Huy Nguyen</title>
+  <meta name="description" content="Learn everyday Vietnamese with flashcards that use spaced repetition (the Leitner system) and audio pronunciation.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Học Tiếng Việt <span>· Vietnamese Flashcards</span></h1>
+    <p>Spaced repetition puts the words you miss in front of you more often, and the ones you know less often.</p>
+  </header>
+
+  <div class="layout">
+    <main>
+      <div class="toolbar">
+        <label>
+          Category
+          <select id="category"></select>
+        </label>
+        <div class="direction" role="group" aria-label="Card direction">
+          <button id="dirVi" class="active">Vietnamese → English</button>
+          <button id="dirEn">English → Vietnamese</button>
+        </div>
+        <span id="counter" class="counter"></span>
+      </div>
+
+      <section id="study">
+        <div id="card" class="card" tabindex="0" aria-live="polite">
+          <div class="card-inner">
+            <div class="face front">
+              <span id="frontTag" class="tag"></span>
+              <p id="frontText" class="word"></p>
+              <p class="hint">Click or press Space to flip</p>
+            </div>
+            <div class="face back">
+              <span id="backTag" class="tag"></span>
+              <p id="backText" class="word"></p>
+              <p id="backSub" class="sub"></p>
+            </div>
+          </div>
+          <button id="speak" class="speak" title="Hear the Vietnamese pronunciation" aria-label="Play pronunciation">🔊</button>
+        </div>
+        <p id="boxInfo" class="box-info"></p>
+
+        <div class="answer-buttons">
+          <button id="flip" class="primary">Show answer <kbd>Space</kbd></button>
+          <button id="again" class="again" hidden>Again <kbd>1</kbd></button>
+          <button id="gotIt" class="good" hidden>Got it <kbd>2</kbd></button>
+        </div>
+      </section>
+
+      <section id="done" class="done" hidden>
+        <h2>🎉 All caught up!</h2>
+        <p id="doneSummary"></p>
+        <p id="nextDue" class="muted"></p>
+        <button id="practiceAll" class="primary">Practice all cards anyway</button>
+      </section>
+    </main>
+
+    <aside>
+      <section class="panel">
+        <h2>Progress</h2>
+        <div id="boxes" class="boxes"></div>
+        <p class="mastered"><strong id="masteredCount">0</strong> of <span id="totalCount">0</span> words mastered (Box 5)</p>
+        <p class="session">This session: <strong id="sessionReviewed">0</strong> reviewed · <strong id="sessionAccuracy">–</strong> correct</p>
+      </section>
+
+      <section class="panel">
+        <h2>Add your own card</h2>
+        <form id="addForm">
+          <input id="newVi" placeholder="Vietnamese (e.g. Bánh xèo)" required>
+          <input id="newEn" placeholder="English (e.g. Sizzling crepe)" required>
+          <input id="newCategory" placeholder="Category (optional)" list="categoryList">
+          <datalist id="categoryList"></datalist>
+          <button type="submit">Add card</button>
+        </form>
+        <ul id="customList" class="custom-list"></ul>
+      </section>
+
+      <button id="reset" class="reset">Reset all progress</button>
+    </aside>
+  </div>
+
+  <footer>Built by <a href="https://github.com/hwecn">Huy Nguyen</a> · Progress is saved in your browser</footer>
+
+  <script src="data.js"></script>
+  <script src="leitner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

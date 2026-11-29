@@ -10,7 +10,7 @@
 
 ### ▶️ [Try the live demo](https://hwecn.github.io/vietnamese-flashcards/)
 
-![Flashcard showing the answer side](images/study-back.png)
+![Flashcard showing the answer side](study-back.png)
 *A flipped card ("Cà phê" = Coffee) with the Leitner progress chart on the right.*
 
 ## Table of Contents
@@ -66,7 +66,7 @@ The app includes 56 common words and phrases in 5 categories: Family & People, F
 ## How It Works
 
 ### The Leitner System
-![Diagram of the Leitner system](images/leitner-diagram.png)
+![Diagram of the Leitner system](leitner-diagram.png)
 *Correct answers move a card up a box and spread its reviews further apart. A miss sends it back to Box 1.*
 
 Every card lives in one of five boxes. New words start in **Box 1** and show up every session. Each correct answer moves a card up one box, and higher boxes are reviewed less often: after 1 day, 3 days, 1 week, then 2 weeks. A wrong answer sends the card **all the way back to Box 1**, and it comes back again before the session ends.
@@ -87,7 +87,7 @@ Within a session, the app shows the hardest words first (lowest box) and shuffle
 - **User input is escaped** before it goes on the page, so typing something like `<script>` into a custom card shows up as text instead of running as code.
 - **Audio uses the Web Speech API**, which is built into browsers, so there are no audio files to download. If a device has no Vietnamese voice, the 🔊 button turns off and explains why.
 
-![All caught up screen](images/all-caught-up.png)
+![All caught up screen](all-caught-up.png)
 *When nothing in a category is due, the app says when the next review is and offers a practice round.*
 
 ---

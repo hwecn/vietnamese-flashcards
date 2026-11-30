@@ -41,7 +41,7 @@ The app includes 56 common words and phrases in 5 categories: Family & People, F
 ## Video Walkthrough
 
 <!-- Replace with your YouTube link: [![Watch the demo](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID) -->
-[VIDEO GOES HERE]
+[[WALKTHROUGH](https://youtu.be/IzPt_jwndEw)]
 
 *A 1-minute walkthrough with narration: studying a few cards, hearing pronunciation, and watching cards move between boxes.*
 

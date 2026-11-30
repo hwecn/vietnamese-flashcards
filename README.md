@@ -78,35 +78,8 @@ design
 3. If you know the word hit 2 / Got it If not hit 1 / Again
 4. Click 🔊 for Vietnamese. Vietnamese voice available in Android Chrome, Edge, Safari. Desktop Chrome likely does not have this voice.
 
-**Run it locally:**
-```bash
-git clone https://github.com/hwecn/vietnamese-flashcards.git
-cd vietnamese-flashcards
-# Open index.html in any browser. No install or build step needed.
-```
-
-**Run the tests** (requires [Node.js](https://nodejs.org)):
-```bash
-node tests.js
-```
-
 ---
 
-## Development Process & Challenges
 
-| Stage | Work |
-|---|---|
-| **1. Word list** | Chose 56 phrases and high frequency words that a novice should learn first with correct tone marks |
-| **2. Scheduling logic** | Implemented all Leitner functions before designing any UI |
-| **3. Interface** | Implemented card flip (3D), answer buttons, keyboard support and progress tracking |
-| **4. Extras** | Pronunciation support, user created cards, two modes of studying and mobile UI |
-
-**Challenges and decisions:**
-- Solution: The answer can be shown before the card is flipped over. On flip back, the answer can be shown on the back of the card so the user can view it. Implement solution by updating the front of the card and then updating the back of the card after a 250ms delay.
-- Not all desktop platforms support Vietnamese. On desktop Chrome does not support Vietnamese audio. The speaker icon would not work as intended. Solution: On app load check if support for Vietnamese audio is available. If no support is found then disable the speaker icon with an explanation.
-- Missed cards should be returned fairly quickly. In a pure Leitner system missed cards are held until the next session returns them. In my implementation missed cards are returned to the end of the current session. This enables missed cards to be practiced more quickly.
-- The word ba has two definitions. In Vietnamese ba can mean three or it can be used as a southern word for father. This demonstrates the importance of intonation and context. This is also evident in the notes within the deck as there is a difference between the North and South (Bố in the North and Ba in the South).
-
----
 
 Let me know what you think. I would particularly appreciate input from other Vietnamese speakers and language learners. You can email me at **huynguyen1738@gmail.com** or on [LinkedIn](https://www.linkedin.com/in/huy-nguyen-bb9632255).
